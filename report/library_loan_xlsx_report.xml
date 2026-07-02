@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="library_loan_view_form_inherit" model="ir.ui.view">
+        <field name="model">library.loan</field>
+        <field name="inherit_id" ref="library_management.view_library_loan_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_export_loan_xlsx"
+                        type="object"
+                        string="Export to Excel"
+                        icon="fa-file-excel-o"
+                        class="btn-primary"/>
+            </header>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,19 @@
+<odoo>
+
+    <record id="library_privilege" model="res.groups.privilege">
+        <field name="name">Library</field>
+    </record>
+
+
+    <record id="group_library_member" model="res.groups">
+        <field name="name">Library / Member</field>
+        <field name="privilege_id" ref="library_privilege"/>
+    </record>
+
+    <record id="group_library_librarian" model="res.groups">
+        <field name="name">Library / Librarian</field>
+        <field name="privilege_id" ref="library_privilege"/>
+        <field name="implied_ids" eval="[(4, ref('group_library_member'))]"/>
+    </record>
+
+</odoo>

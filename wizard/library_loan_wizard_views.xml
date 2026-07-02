@@ -1,0 +1,35 @@
+<odoo>
+    <record id="action_library_loan_wizard" model="ir.actions.act_window">
+        <field name="name">Issue Books</field>
+        <field name="res_model">library.loan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="library_loan_wizard_form_view" model="ir.ui.view">
+        <field name="name">library.loan.wizard.form</field>
+        <field name="model">library.loan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Issue Books">
+                <group>
+                    <field name="member_id" options="{'no_create': True}"/>
+                    <field name="due_date"/>
+                    <field name="book_ids"
+                            widget="many2many_checkboxes"
+                            options="{'no_create': True}"/>
+                </group>
+
+                <footer>
+                    <button name="action_create_loans"
+                            string="Create Loans"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

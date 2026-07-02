@@ -1,0 +1,33 @@
+# PyCharm Project Settings
+.idea/
+
+# Compiled Python files
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Odoo/Python build and packaging files
+*.egg-info/
+dist/
+build/
+*.pyo
+
+# Backup files
+*~
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+# Project specific
+PROJECT_DOCUMENT.md
+docs/
+*.log
+__pycache__/
+*.pyc
+
+# Odoo specific
+*.log
+filestore/
+sessions/
+addons/__pycache__/

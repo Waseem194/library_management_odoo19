@@ -1,0 +1,122 @@
+<odoo>
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="cover"/>
+                <field name="state"/>
+                <field name="available_copies"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card">
+                            <field name="cover" widget="image"/>
+                            <div class="oe_kanban_details">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                                <field name="state" widget="state_selection"/>
+                                <div>Available:
+                                    <field name="available_copies"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="view_library_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="category_id"/>
+                <field name="available_copies"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_make_available" string="Make Available" type="object"
+                            invisible="state != 'borrowed'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <button name="action_view_loans" type="object" class="oe_stat_button" icon="fa-book">
+                            <field name="loan_count" widget="statinfo" string="Loans"/>
+                        </button>
+                    </div>
+
+                    <group>
+                        <field name="cover" widget="image" class="oe_avatar"/>
+                        <field name="name"/>
+                        <field name="isbn"/>
+                        <field name="category_id"/>
+                        <field name="author_ids" widget="many2many_tags"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                        <field name="total_copies"/>
+                        <field name="available_copies" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Details">
+                            <group>
+                                <field name="book_type"/>
+                                <field name="publish_date"/>
+                                <field name="pages"/>
+                                <field name="price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            </group>
+                        </page>
+                        <page string="Loans">
+                            <field name="loan_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="isbn"/>
+                <filter string="Available" name="available" domain="[('is_available', '=', True)]"/>
+
+                <separator string="Group By"/>
+                <group>
+                    <filter string="Category" name="category" context="{'group_by': 'category_id'}"/>
+                    <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_library_book_search"/>
+    </record>
+</odoo>

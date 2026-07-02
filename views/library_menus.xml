@@ -1,0 +1,61 @@
+
+<odoo>
+    <menuitem
+            id="menu_library_root"
+            name="Library"
+            sequence="0"
+    />
+
+    <menuitem
+            id="menu_library_catalogue"
+            name="Catalogue"
+            parent="menu_library_root"
+            sequence="10"
+    />
+    <menuitem
+            id="menu_library_book"
+            name="Books"
+            parent="menu_library_catalogue"
+            action="action_library_book"
+            sequence="10"/>
+    <menuitem
+            id="menu_library_author"
+            name="Authors"
+            parent="menu_library_catalogue"
+            action="action_library_author"
+            sequence="20"/>
+    <menuitem
+            id="menu_library_category"
+            name="Categories"
+            parent="menu_library_catalogue"
+            action="action_library_category"
+            sequence="30"/>
+    <menuitem
+            id="menu_library_tag"
+            name="Tags"
+            parent="menu_library_catalogue"
+            action="action_library_tag" sequence="40"/>
+
+    <menuitem
+            id="menu_library_operations"
+            name="Operations"
+            parent="menu_library_root"
+            sequence="20"/>
+    <menuitem
+            id="menu_library_loan"
+            name="Loans"
+            parent="menu_library_operations"
+            action="action_library_loan"
+            sequence="10"/>
+    <menuitem
+            id="menu_library_member"
+            name="Members"
+            parent="menu_library_operations"
+            action="action_library_member" sequence="20"/>
+
+    <menuitem
+            id="menu_library_configuration"
+            name="Configuration"
+            parent="menu_library_root"
+            sequence="100"/>
+</odoo>

@@ -1,0 +1,18 @@
+<odoo>
+    <record id="action_library_tag" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">library.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_library_tag_list" model="ir.ui.view">
+        <field name="name">library.tag.list</field>
+        <field name="model">library.tag</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="color"/>
+            </list>
+        </field>
+    </record>
+</odoo>

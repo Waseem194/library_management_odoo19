@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_server_mark_lost" model="ir.actions.server">
+        <field name="name">Mark Lost</field>
+        <field name="model_id" ref="model_library_loan"/>
+        <field name="binding_model_id" ref="model_library_loan"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_mark_lost()
+        </field>
+    </record>
+</odoo>

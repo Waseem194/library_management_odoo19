@@ -1,0 +1,100 @@
+<odoo>
+    <template id="report_loan_receipt">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2>Loan Receipt</h2>
+
+                        <table class="table table-sm">
+
+                            <tr>
+                                <td>
+                                    <strong>Reference</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.name"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Book</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.book_id"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Member</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.member_id"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Loan Date</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.loan_date"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Due Date</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.due_date"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Return Date</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.return_date"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Status</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.state"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Late Fee</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.late_fee"/>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
